@@ -1,0 +1,81 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "PackageStructure": ["<PackageStructure>"]
+  "WorkingIndicator-arm64-apple-macosx26.0-debug.exe": ["<WorkingIndicator-arm64-apple-macosx26.0-debug.exe>"]
+  "WorkingIndicator-arm64-apple-macosx26.0-debug.module": ["<WorkingIndicator-arm64-apple-macosx26.0-debug.module>"]
+  "main": ["<WorkingIndicator-arm64-apple-macosx26.0-debug.exe>","<WorkingIndicator-arm64-apple-macosx26.0-debug.module>"]
+  "test": ["<WorkingIndicator-arm64-apple-macosx26.0-debug.exe>","<WorkingIndicator-arm64-apple-macosx26.0-debug.module>"]
+default: "main"
+nodes:
+  "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Sources/WorkingIndicator/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator":
+    is-mutated: true
+commands:
+  "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator-entitlement.plist":
+    tool: write-auxiliary-file
+    inputs: ["<entitlement-plist>","<com.apple.security.get-task-allow>"]
+    outputs: ["/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator-entitlement.plist"]
+    description: "Write auxiliary file /Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator-entitlement.plist"
+
+  "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Sources/WorkingIndicator/SocketServer.swift","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Sources/WorkingIndicator/StatusBarController.swift","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Sources/WorkingIndicator/main.swift"]
+    outputs: ["/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/sources"]
+    description: "Write auxiliary file /Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/sources"
+
+  "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/SocketServer.swift.o","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/StatusBarController.swift.o","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/main.swift.o"]
+    outputs: ["/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.product/Objects.LinkFileList"
+
+  "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"]
+    outputs: ["/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+
+  "<WorkingIndicator-arm64-apple-macosx26.0-debug.exe>":
+    tool: phony
+    inputs: ["<WorkingIndicator-arm64-apple-macosx26.0-debug.exe-CodeSigning>"]
+    outputs: ["<WorkingIndicator-arm64-apple-macosx26.0-debug.exe>"]
+
+  "<WorkingIndicator-arm64-apple-macosx26.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/SocketServer.swift.o","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/StatusBarController.swift.o","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/main.swift.o","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/Modules/WorkingIndicator.swiftmodule"]
+    outputs: ["<WorkingIndicator-arm64-apple-macosx26.0-debug.module>"]
+
+  "C.WorkingIndicator-arm64-apple-macosx26.0-debug.exe":
+    tool: shell
+    inputs: ["/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/SocketServer.swift.o","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/StatusBarController.swift.o","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/main.swift.o","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.product/Objects.LinkFileList"]
+    outputs: ["/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator"]
+    description: "Linking ./.build/arm64-apple-macosx/debug/WorkingIndicator"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-L","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug","-o","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator","-module-name","WorkingIndicator","-Xlinker","-no_warn_duplicate_libraries","-emit-executable","-Xlinker","-alias","-Xlinker","_WorkingIndicator_main","-Xlinker","_main","-Xlinker","-rpath","-Xlinker","@loader_path","@/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.product/Objects.LinkFileList","-Xlinker","-rpath","-Xlinker","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift-6.2/macosx","-target","arm64-apple-macosx13.0","-Xlinker","-add_ast_path","-Xlinker","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/Modules/WorkingIndicator.swiftmodule","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g"]
+
+  "C.WorkingIndicator-arm64-apple-macosx26.0-debug.exe-entitlements":
+    tool: shell
+    inputs: ["/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator-entitlement.plist"]
+    outputs: ["<WorkingIndicator-arm64-apple-macosx26.0-debug.exe-CodeSigning>"]
+    description: "Applying debug entitlements to ./.build/arm64-apple-macosx/debug/WorkingIndicator"
+    args: ["codesign","--force","--sign","-","--entitlements","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator-entitlement.plist","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator"]
+
+  "C.WorkingIndicator-arm64-apple-macosx26.0-debug.module":
+    tool: shell
+    inputs: ["/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Sources/WorkingIndicator/SocketServer.swift","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Sources/WorkingIndicator/StatusBarController.swift","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Sources/WorkingIndicator/main.swift","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/sources"]
+    outputs: ["/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/SocketServer.swift.o","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/StatusBarController.swift.o","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/main.swift.o","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/Modules/WorkingIndicator.swiftmodule"]
+    description: "Compiling Swift Module 'WorkingIndicator' (3 sources)"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","WorkingIndicator","-emit-dependencies","-emit-module","-emit-module-path","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/Modules/WorkingIndicator.swiftmodule","-output-file-map","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/output-file-map.json","-incremental","-c","@/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/WorkingIndicator.build/sources","-I","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx13.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j10","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-Xfrontend","-entry-point-function-name","-Xfrontend","WorkingIndicator_main","-color-diagnostics","-swift-version","6","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","workingindicator"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Sources/WorkingIndicator/","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Package.swift","/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+

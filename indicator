@@ -1,0 +1,29 @@
+#!/bin/bash
+# working-indicator CLI helper
+# Usage: indicator start|stop|status
+
+SOCKET_PATH="/tmp/working-indicator.sock"
+CLIENT_ID="${INDICATOR_CLIENT_ID:-cli-$(whoami)}"
+
+send_message() {
+    local action="$1"
+    local msg="{\"action\":\"$action\",\"client\":\"$CLIENT_ID\"}"
+    echo "$msg" | nc -U "$SOCKET_PATH" -w 1 2>/dev/null
+}
+
+case "${1:-status}" in
+    start)
+        send_message "start"
+        ;;
+    stop)
+        send_message "stop"
+        ;;
+    status)
+        send_message "status"
+        ;;
+    *)
+        echo "Usage: indicator [start|stop|status]"
+        echo "  Set INDICATOR_CLIENT_ID env var for custom client name"
+        exit 1
+        ;;
+esac

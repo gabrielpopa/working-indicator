@@ -1,0 +1,25 @@
+{
+  "": {
+    "dependencies": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/WorkingIndicator.d",
+    "object": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/WorkingIndicator.o",
+    "swift-dependencies": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/master.swiftdeps"
+  },
+  "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Sources/WorkingIndicator/SocketServer.swift": {
+    "object": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/SocketServer.swift.o",
+    "swiftmodule": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/SocketServer~partial.swiftmodule",
+    "swift-dependencies": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/SocketServer.swiftdeps",
+    "diagnostics": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/SocketServer.dia"
+  },
+  "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Sources/WorkingIndicator/StatusBarController.swift": {
+    "object": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/StatusBarController.swift.o",
+    "swiftmodule": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/StatusBarController~partial.swiftmodule",
+    "swift-dependencies": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/StatusBarController.swiftdeps",
+    "diagnostics": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/StatusBarController.dia"
+  },
+  "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/Sources/WorkingIndicator/main.swift": {
+    "object": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/main.swift.o",
+    "swiftmodule": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/main~partial.swiftmodule",
+    "swift-dependencies": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/main.swiftdeps",
+    "diagnostics": "/Users/gabrielpopa/git/working-indicator/WorkingIndicator/.build/arm64-apple-macosx/release/WorkingIndicator.build/main.dia"
+  }
+}
