@@ -52,6 +52,28 @@ Then restart your Copilot CLI session (or run `/clear`) to load the extension.
 ln -s "$(pwd)/indicator" /usr/local/bin/indicator
 ```
 
+### 4. Install the pi extension (optional)
+
+#### Global (all projects)
+
+```bash
+cp pi-extension/index.ts ~/.pi/agent/extensions/working-indicator.ts
+```
+
+#### Project-local
+
+```bash
+mkdir -p .pi/extensions
+cp pi-extension/index.ts .pi/extensions/working-indicator.ts
+```
+
+Then restart pi (or run `/reload`). The extension adds:
+- **Automatic spin** — starts when pi is working, stops when idle
+- **Waiting state** — shows `❓` when pi blocks on user input tools (`ask_question` / `ask_user`)
+- **Footer status** — `◐ active` / `● idle` / `❓ waiting` in pi's footer
+- **User command** — `/indicator` to query status
+- **LLM tool** — model can manually call `indicator` for start/stop/status
+
 ## Run
 
 ### Start the menu bar app
@@ -154,8 +176,10 @@ Socket: `/tmp/working-indicator.sock` — newline-delimited JSON.
 launchctl unload ~/Library/LaunchAgents/com.working-indicator.plist
 rm ~/Library/LaunchAgents/com.working-indicator.plist
 
-# Remove the extension
-rm ~/.copilot/extensions/working-indicator
+# Remove the extensions
+rm -rf ~/.copilot/extensions/working-indicator
+rm -f ~/.pi/agent/extensions/working-indicator.ts
+rm -rf .pi/extensions/working-indicator.ts
 
 # Remove the socket
 rm -f /tmp/working-indicator.sock
